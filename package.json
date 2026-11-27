@@ -1,0 +1,56 @@
+{
+  "name": "dsh-todo-board",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A persistent sticky todo card for the DSH Web workbench: pin time-stamped tasks in a card docked beside the conversation, always visible, always editable.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/takeboat/dsh-todo-list.git"
+  },
+  "homepage": "https://github.com/takeboat/dsh-todo-list#readme",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "todo",
+    "sticky-note",
+    "web-gui"
+  ],
+  "meta": {
+    "title": "Sticky todo board",
+    "description": "A todo card docked beside the conversation. Type a task, press Enter, tick it off later."
+  },
+  "type": "module",
+  "icon": "./icon.svg",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "SHOT-CARD.png",
+    "SHOT-COLLAPSED.png",
+    "SHOT-PICKER.png"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

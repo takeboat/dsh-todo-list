@@ -1,0 +1,10 @@
+# dsh-todo-board bundle patch: one Host row.
+#
+# The Host half (exports ".") opens the `todoBoard` storage domain over the
+# profile's storage backend, answers /dsh-todo-board/api/* for the panel, and
+# registers the `todo_*` tools the model uses to read and edit the same board.
+# The Client half (declared by `dsh.client` in package.json) renders the
+# floating note and talks to those routes.
+- insert:
+    - id: todo-board
+      name: dsh-todo-board
