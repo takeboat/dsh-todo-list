@@ -121,7 +121,9 @@ CREATE TABLE kv_records (
 
 ## HTTP API（供客户端半使用，需登录态）
 
-`/dsh-todo-board/api/` 下的路由全部经过 `ctx.connection.requestRejection` 鉴权，未登录返回 `401 {"error":"unauthorized"}`。
+`/dsh-todo-board/api/` 下的路由都由宿主的 `webserver/authorize` 网关把守（命名路由默认策略 `required`），处理函数里再叠一层 `connection` 校验，未登录返回 `401 {"error":"unauthorized"}`。
+
+这层校验要跨 dsh 版本：`connection.requestRejection` 在 0.2.2 及更早存在，0.2.3 起换成了 `connection.admit`（返回 `{ peer }` 或 `{ rejection }`）。插件先试旧方法、再试新方法，两者都拿不到就放行（前面的宿主网关已经认证过）；探测失败只告警、绝不抛出——处理函数抛异常时宿主会直接回一个空的 `400`，正是升级到 0.2.3 后 API 全挂的表现。读 `connection.admit` 需要 `connection.authentication` 在注入声明里，所以插件用 `ctx.inject(['connection.authentication'], …)` 拿到绑定好的 `admit`。
 
 | 路由 | 说明 |
 | --- | --- |
